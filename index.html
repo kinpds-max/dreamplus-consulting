@@ -30,17 +30,29 @@
                 </div>
             </a>
             <nav class="nav" id="nav">
-                <a href="#about" class="nav-link" data-section="about">회사소개</a>
-                <a href="#ceo" class="nav-link" data-section="ceo">대표소개</a>
-                <a href="#services" class="nav-link" data-section="services">서비스</a>
-                <a href="#policy" class="nav-link" data-section="policy">정책자금</a>
-                <a href="#media" class="nav-link" data-section="media">미디어</a>
-                <a href="#contact" class="nav-link" data-section="contact">상담문의</a>
+                <a href="#about" class="nav-link" data-section="about" data-i18n="nav.about">회사소개</a>
+                <a href="#ceo" class="nav-link" data-section="ceo" data-i18n="nav.ceo">대표소개</a>
+                <a href="#services" class="nav-link" data-section="services" data-i18n="nav.services">서비스</a>
+                <a href="#policy" class="nav-link" data-section="policy" data-i18n="nav.policy">정책자금</a>
+                <a href="#media" class="nav-link" data-section="media" data-i18n="nav.media">미디어</a>
+                <a href="#contact" class="nav-link" data-section="contact" data-i18n="nav.contact">상담문의</a>
             </nav>
             <div class="header-actions">
+                <div class="lang-switcher" id="langSwitcher">
+                    <button class="lang-btn" id="langBtn">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLangLabel">KOR</span>
+                        <i class="fas fa-chevron-down lang-arrow"></i>
+                    </button>
+                    <div class="lang-dropdown" id="langDropdown">
+                        <button class="lang-option active" data-lang="ko">🇰🇷 한국어</button>
+                        <button class="lang-option" data-lang="en">🇺🇸 English</button>
+                        <button class="lang-option" data-lang="zh">🇨🇳 中文</button>
+                    </div>
+                </div>
                 <a href="#contact" class="btn-consultation" id="btnConsultation">
                     <i class="fas fa-headset"></i>
-                    무료상담 신청
+                    <span data-i18n="nav.consultation">무료상담 신청</span>
                 </a>
                 <button class="mobile-toggle" id="mobileToggle" aria-label="메뉴 열기">
                     <span></span>
