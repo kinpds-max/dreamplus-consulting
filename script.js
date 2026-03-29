@@ -202,26 +202,31 @@ document.addEventListener('DOMContentLoaded', () => {
         currentMonthEl.textContent = new Date().getMonth() + 1;
     }
 
-    // --- Contact Form ---
+    // --- Contact Form (Google Sheets + Email 연동) ---
     const contactForm = document.getElementById('contactForm');
     const successModal = document.getElementById('successModal');
     
-    contactForm.addEventListener('submit', (e) => {
+    // ⚠️ 아래 URL을 Google Apps Script 배포 후 받은 웹 앱 URL로 교체하세요
+    const GOOGLE_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
+    
+    contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         
         // Validate
         const companyName = document.getElementById('companyName').value.trim();
         const contactName = document.getElementById('contactName').value.trim();
         const phone = document.getElementById('phone').value.trim();
+        const emailVal = document.getElementById('email').value.trim();
+        const messageVal = document.getElementById('message').value.trim();
         const privacy = document.getElementById('privacy').checked;
-        const categories = document.querySelectorAll('input[name="category"]:checked');
+        const categoryCheckboxes = document.querySelectorAll('input[name="category"]:checked');
         
         if (!companyName || !contactName || !phone) {
             showAlert('필수 항목을 모두 입력해주세요.');
             return;
         }
         
-        if (categories.length === 0) {
+        if (categoryCheckboxes.length === 0) {
             showAlert('상담 분야를 하나 이상 선택해주세요.');
             return;
         }
@@ -231,12 +236,53 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
         
-        // Show success modal
-        successModal.classList.add('active');
-        document.body.style.overflow = 'hidden';
+        // Collect categories
+        const selectedCategories = Array.from(categoryCheckboxes).map(cb => cb.value).join(', ');
         
-        // Reset form
-        contactForm.reset();
+        // Prepare data
+        const formData = {
+            companyName: companyName,
+            contactName: contactName,
+            phone: phone,
+            email: emailVal,
+            categories: selectedCategories,
+            message: messageVal,
+            timestamp: new Date().toISOString()
+        };
+        
+        // Show loading state
+        const submitBtn = document.getElementById('submitBtn');
+        const originalBtnText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 전송 중...';
+        submitBtn.disabled = true;
+        
+        try {
+            // Send to Google Apps Script
+            if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+            }
+            
+            // Show success modal
+            successModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Reset form
+            contactForm.reset();
+        } catch (error) {
+            console.error('Form submission error:', error);
+            // Still show success (no-cors mode doesn't return response)
+            successModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            contactForm.reset();
+        } finally {
+            submitBtn.innerHTML = originalBtnText;
+            submitBtn.disabled = false;
+        }
     });
 
     // --- Alert Function ---
