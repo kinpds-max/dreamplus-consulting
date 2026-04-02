@@ -1,0 +1,95 @@
+/* ===================================
+   SERVICES PAGE STYLES
+   =================================== */
+
+.sd-grid {
+    display: grid; grid-template-columns: 1.1fr 0.9fr;
+    gap: 80px; align-items: center;
+}
+
+.sd-grid.reverse { grid-template-columns: 0.9fr 1.1fr; }
+.sd-grid.reverse .sd-visual { order: -1; }
+
+.sd-number {
+    font-family: var(--font-display); font-size: 72px; font-weight: 900;
+    color: rgba(201,168,76,0.08); line-height: 1; margin-bottom: -12px;
+}
+
+.sd-desc {
+    font-size: 16px; color: var(--gray-500); line-height: 1.8; margin-bottom: 32px;
+}
+
+.sd-features {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 36px;
+}
+
+.sd-feat {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; color: var(--gray-600);
+}
+
+.sd-feat i { color: var(--accent); font-size: 14px; }
+
+/* Visual Cards */
+.sd-card-stack {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+
+.sd-vcard {
+    padding: 32px 24px; text-align: center;
+    background: var(--gray-50); border: 1px solid var(--gray-100);
+    border-radius: var(--radius-lg);
+    transition: all 0.4s var(--ease-out);
+}
+
+.sd-vcard:hover {
+    transform: translateY(-6px); box-shadow: var(--shadow-lg);
+    border-color: rgba(201,168,76,0.2);
+}
+
+.sd-vcard i {
+    font-size: 32px; color: var(--primary); margin-bottom: 12px; display: block;
+    transition: var(--transition-base);
+}
+
+.sd-vcard:hover i { transform: scale(1.15); color: var(--accent); }
+
+.sd-vcard span {
+    font-size: 13px; font-weight: 600; color: var(--gray-600);
+}
+
+.sd-vcard.accent {
+    background: linear-gradient(135deg, rgba(201,168,76,0.05), rgba(201,168,76,0.02));
+    border-color: rgba(201,168,76,0.12);
+}
+
+.sd-vcard.accent i { color: var(--accent); }
+
+/* Section Separator */
+.section-separator { padding: 0; }
+.section-separator hr {
+    border: none; height: 1px; background: var(--gray-100);
+}
+
+/* CTA Strip (reused) */
+.cta-strip { padding: 80px 0; }
+.cta-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 48px 56px; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-xl); backdrop-filter: blur(12px);
+}
+.cta-text h2 { font-size: 28px; font-weight: 800; color: var(--white); margin-bottom: 8px; }
+.cta-text p { font-size: 15px; color: rgba(255,255,255,0.6); }
+
+@media (max-width: 1024px) {
+    .sd-grid, .sd-grid.reverse { grid-template-columns: 1fr; gap: 40px; }
+    .sd-grid.reverse .sd-visual { order: 0; }
+}
+
+@media (max-width: 768px) {
+    .sd-features { grid-template-columns: 1fr; }
+    .sd-card-stack { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .sd-vcard { padding: 20px 16px; }
+    .cta-inner { flex-direction: column; text-align: center; gap: 24px; padding: 32px 24px; }
+}

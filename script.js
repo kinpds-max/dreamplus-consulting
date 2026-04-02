@@ -209,6 +209,47 @@ document.addEventListener('DOMContentLoaded', () => {
     // ⚠️ 아래 URL을 Google Apps Script 배포 후 받은 웹 앱 URL로 교체하세요
     const GOOGLE_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
     
+    // --- CMS Content Load ---
+    async function loadCmsContent() {
+        if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') return;
+        
+        try {
+            const response = await fetch(`${GOOGLE_SCRIPT_URL}?action=getContent`);
+            const data = await response.json();
+            
+            if (data) {
+                document.querySelectorAll('[data-cms-id]').forEach(el => {
+                    const id = el.getAttribute('data-cms-id');
+                    if (data[id]) {
+                        let content = data[id];
+                        
+                        // Handle both literal "\n" strings and actual newlines
+                        if (typeof content === 'string') {
+                            content = content.replace(/\\n/g, '<br>').replace(/\n/g, '<br>');
+                        }
+                        
+                        // Icon preserves for specific elements
+                        if (id === 'hero_badge') {
+                            el.innerHTML = `<i class="fas fa-award"></i> ${content}`;
+                        } else {
+                            el.innerHTML = content;
+                        }
+                    }
+                });
+                
+                // Update month if exists
+                if (data.policy_month) {
+                    const monthEl = document.getElementById('currentMonth');
+                    if (monthEl) monthEl.textContent = data.policy_month;
+                }
+            }
+        } catch (err) {
+            console.error('Failed to load CMS content:', err);
+        }
+    }
+    
+    loadCmsContent();
+
     contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         

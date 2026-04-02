@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>드림플러스 | 통합 관리 센터 (Full Service)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0a2e5c; --primary-light: #1a4a8a;
+            --accent: #dbb86a; --accent-dark: #c8a44e;
+            --text-main: #2d3142; --text-muted: #6e7485;
+            --bg-body: #f8f9fc; --bg-card: #ffffff;
+            --border: #e2e5ed; --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: var(--bg-body); color: var(--text-main); display: flex; min-height: 100vh; }
+
+        .sidebar { width: 280px; background: var(--primary); color: white; display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 100; padding: 40px 0; }
+        .sidebar-logo { display:flex; align-items:center; gap:12px; margin-bottom:50px; text-decoration:none; color:white; padding: 0 30px; }
+        .sidebar-logo i { color: var(--accent); font-size: 24px; }
+        .sidebar-logo span { font-weight: 700; letter-spacing: 1px; font-size: 20px; font-family: 'Outfit', sans-serif; }
+        
+        .nav-menu { list-style: none; flex-grow: 1; overflow-y: auto; }
+        .nav-item { margin-bottom: 4px; padding: 0 16px; }
+        .nav-link { 
+            display: flex; align-items: center; gap: 14px; padding: 14px 20px; 
+            color: rgba(255, 255, 255, 0.6); text-decoration: none; border-radius: 12px; font-weight: 500; font-size: 15px;
+            transition: var(--transition); cursor: pointer;
+        }
+        .nav-link:hover, .nav-link.active { background: rgba(255, 255, 255, 0.1); color: white; }
+        .nav-link.active { background: var(--accent); color: var(--primary); }
+
+        .main { flex-grow: 1; margin-left: 280px; padding: 40px 60px; max-width: 1200px; }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+        .header-top h1 { font-size: 28px; font-weight: 800; color: var(--primary); }
+
+        .editor-section { display: none; }
+        .editor-section.active { display: block; animation: fadeIn 0.4s ease; }
+
+        .card { background: var(--bg-card); border-radius: 20px; padding: 30px; box-shadow: var(--shadow); margin-bottom: 30px; border: 1px solid var(--border); }
+        .card-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:25px; border-bottom: 1px solid #f0f2f5; padding-bottom: 15px; }
+        .card-title { font-size: 20px; font-weight: 700; display:flex; align-items:center; gap:10px; color:var(--primary); }
+
+        .form-group { margin-bottom: 24px; }
+        .form-label { display: block; font-weight: 600; margin-bottom: 10px; color: var(--text-main); font-size: 15px; }
+        .form-control { width: 100%; padding: 12px 18px; border: 1px solid var(--border); border-radius: 12px; font-size: 15px; color: var(--text-main); transition: var(--transition); background: #fafafc; font-family: inherit; }
+        .form-control:focus { outline: none; border-color: var(--accent); background: white; box-shadow: 0 0 0 4px rgba(219, 184, 106, 0.15); }
+        textarea.form-control { min-height: 120px; resize: vertical; line-height: 1.6; }
+
+        .list-item { 
+            padding: 25px; background: #fafbfc; border-radius: 16px; margin-bottom: 15px; 
+            border: 1px solid var(--border); position: relative; transition: var(--transition);
+        }
+        .list-item:hover { border-color: var(--accent); background: white; box-shadow: var(--shadow); }
+        .btn-remove { position: absolute; right: 20px; top: 20px; color: #ff4d4f; cursor: pointer; padding: 8px; font-size: 18px; opacity: 0.6; transition: 0.2s; }
+        .btn-remove:hover { opacity: 1; transform: scale(1.1); }
+        .btn-add { background: var(--accent); color: var(--primary); border: none; padding: 14px 24px; border-radius: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 15px; transition: var(--transition); }
+        .btn-add:hover { background: var(--accent-dark); transform: translateY(-2px); }
+
+        .btn-save-fixed { 
+            position: fixed; bottom: 50px; right: 50px; padding: 18px 45px; 
+            background: var(--primary); color: white; border: none; border-radius: 50px; 
+            font-size: 17px; font-weight: 700; box-shadow: 0 15px 35px rgba(10, 46, 92, 0.4); 
+            cursor: pointer; display: flex; align-items: center; gap: 12px; transition: var(--transition); z-index: 1000; 
+        }
+        .btn-save-fixed:hover { transform: translateY(-5px) scale(1.02); background: var(--primary-light); }
+
+        #loginOverlay { position: fixed; inset: 0; background: var(--primary); display: flex; align-items: center; justify-content: center; z-index: 2000; }
+        .login-card { background: white; padding: 60px 40px; border-radius: 35px; width: 90%; max-width: 450px; text-align: center; box-shadow: 0 40px 80px rgba(0,0,0,0.4); }
+        .login-card h2 { font-family: 'Outfit'; font-weight: 800; letter-spacing: -0.5px; }
+
+        #statusIndicator { display:none; position: fixed; top: 30px; left: 50%; transform: translateX(-50%); background: #10B981; color: white; padding: 12px 35px; border-radius: 50px; font-weight: 700; z-index: 3000; box-shadow: 0 15px 40px rgba(16, 185, 129, 0.3); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div id="statusIndicator">✨ 웹사이트가 실시간으로 업데이트되었습니다!</div>
+
+    <div id="loginOverlay">
+        <div class="login-card">
+            <div style="font-size: 50px; color: var(--accent); margin-bottom: 25px;"><i class="fas fa-shield-halved"></i></div>
+            <h2 style="font-size: 32px; margin-bottom: 12px; color: var(--primary);">DREAM PLUS Admin</h2>
+            <p style="color: var(--text-muted); margin-bottom: 35px; font-size: 16px;">관리자 인증번호를 입력하세요.</p>
+            <div class="form-group">
+                <input type="password" id="adminPass" class="form-control" style="text-align: center; font-size: 32px; letter-spacing: 8px; padding: 15px;" placeholder="****" autofocus>
+            </div>
+            <button onclick="checkAuth()" style="width: 100%; padding: 20px; background: var(--primary); color: white; border: none; border-radius: 15px; font-weight: 700; cursor: pointer; font-size: 18px; transition: 0.2s;">접속하기</button>
+        </div>
+    </div>
+
+    <aside class="sidebar">
+        <a href="#" class="sidebar-logo">
+            <i class="fas fa-chart-line"></i>
+            <span>DREAM PLUS</span>
+        </a>
+        <ul class="nav-menu">
+            <li class="nav-item"><div class="nav-link active" data-target="panel-global"><i class="fas fa-id-card"></i> <span>기본 연락처 정보</span></div></li>
+            <li class="nav-item"><div class="nav-link" data-target="panel-hero"><i class="fas fa-star"></i> <span>메인 첫 화면(Hero)</span></div></li>
+            <li class="nav-item"><div class="nav-link" data-target="panel-about"><i class="fas fa-info-circle"></i> <span>회사 소개 / 미션</span></div></li>
+            <li class="nav-item"><div class="nav-link" data-target="panel-services-list"><i class="fas fa-th-large"></i> <span>4대 핵심 서비스</span></div></li>
+            <li class="nav-item"><div class="nav-link" data-target="panel-policy"><i class="fas fa-won-sign"></i> <span>이번달 정책자금</span></div></li>
+            <li class="nav-item"><div class="nav-link" data-target="panel-media"><i class="fas fa-video"></i> <span>미디어 & 유튜브</span></div></li>
+            <li class="nav-item"><div class="nav-link" data-target="panel-subpage"><i class="fas fa-file-alt"></i> <span>서브페이지 설정</span></div></li>
+        </ul>
+        <div style="margin-top:auto; padding: 20px;">
+            <button class="btn-logout" onclick="logout()" style="width: 100%;"><i class="fas fa-power-off"></i> 로그아웃</button>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="header-top">
+            <h1 id="panelTitle">기본 연락처 정보</h1>
+            <div style="background: white; padding: 8px 15px; border-radius: 10px; border: 1px solid var(--border); font-weight: 600; color: var(--accent-dark); font-size: 13px;">Full Sync Mode</div>
+        </header>
+
+        <!-- 1. Global -->
+        <section id="panel-global" class="editor-section active">
+            <div class="card">
+                <div class="card-title">기본 비즈니스 정보</div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+                    <div class="form-group"><label class="form-label">메인 연락처</label><input type="text" class="form-control" data-cms-global="phone"></div>
+                    <div class="form-group"><label class="form-label">메률 이메일</label><input type="email" class="form-control" data-cms-global="email"></div>
+                </div>
+                <div class="form-group"><label class="form-label">사무실 주소</label><input type="text" class="form-control" data-cms-global="address"></div>
+                <div class="form-group"><label class="form-label">상담 운영 시간</label><input type="text" class="form-control" data-cms-global="hours"></div>
+            </div>
+        </section>
+
+        <!-- 2. Hero -->
+        <section id="panel-hero" class="editor-section">
+            <div class="card">
+                <div class="card-title">메인 상단 문구</div>
+                <div class="form-group"><label class="form-label">뱃지 텍스트 (수상 이력 등)</label><input type="text" class="form-control" data-cms-id="index.hero.badge"></div>
+                <div class="form-group"><label class="form-label">메인 타이틀 (줄바꿈 시 \n 입력)</label><textarea class="form-control" data-cms-id="index.hero.title"></textarea></div>
+                <div class="form-group"><label class="form-label">슬로건/설명</label><textarea class="form-control" data-cms-id="index.hero.desc"></textarea></div>
+            </div>
+        </section>
+
+        <!-- 3. About -->
+        <section id="panel-about" class="editor-section">
+            <div class="card">
+                <div class="card-title">미션 및 비전</div>
+                <div class="form-group"><label class="form-label">회사 미션</label><textarea class="form-control" data-cms-id="index.about.mission"></textarea></div>
+                <div class="form-group"><label class="form-label">회사 비전</label><textarea class="form-control" data-cms-id="index.about.vision"></textarea></div>
+                <div class="card-title" style="margin-top:40px;">대표자 소개</div>
+                <div class="form-group"><label class="form-label">대표 한마디 (Quote)</label><textarea class="form-control" data-cms-id="index.about.quote"></textarea></div>
+            </div>
+        </section>
+
+        <!-- 4. Services List -->
+        <section id="panel-services-list" class="editor-section">
+            <div class="card">
+                <div class="card-header"><div class="card-title">주요 서비스 카드 관리</div></div>
+                <div id="servicesListContainer"></div>
+            </div>
+        </section>
+
+        <!-- 5. Policy Funds -->
+        <section id="panel-policy" class="editor-section">
+            <div class="card">
+                <div class="card-header"><div class="card-title">정책자금 목록 관리</div><button class="btn-add" onclick="addItem('policy')"><i class="fas fa-plus"></i> 항목 추가</button></div>
+                <div id="policyListContainer"></div>
+            </div>
+        </section>
+
+        <!-- 6. Media -->
+        <section id="panel-media" class="editor-section">
+            <div class="card">
+                <div class="card-header"><div class="card-title">미디어 및 유튜브 영상</div><button class="btn-add" onclick="addItem('media')"><i class="fas fa-plus"></i> 영상 추가</button></div>
+                <div id="mediaListContainer"></div>
+            </div>
+        </section>
+
+        <!-- 7. Subpages -->
+        <section id="panel-subpage" class="editor-section">
+            <div class="card">
+                <div class="card-title">서비스 상세 페이지 (Sub)</div>
+                <div class="form-group"><label class="form-label">상단 대제목</label><input type="text" class="form-control" data-cms-id="services_page.title"></div>
+                <div class="form-group"><label class="form-label">상단 설명글</label><textarea class="form-control" data-cms-id="services_page.desc"></textarea></div>
+            </div>
+        </section>
+
+        <button class="btn-save-fixed" onclick="saveAllContent()"><i class="fas fa-rocket"></i> 웹사이트에 지금 반영하기</button>
+    </main>
+
+    <script>
+        const GOOGLE_SCRIPT_CMS_URL = 'https://script.google.com/macros/s/AKfycbx2wAOReupqXaZvMiiH651ouWUjoBzoLQdFOGpXBixTif5LDfT6b4bjJXQ3Aw1pJtgFjg/exec';
+        const AUTH_CODE = '1004';
+        let currentData = {};
+
+        function checkAuth() {
+            if (document.getElementById('adminPass').value === AUTH_CODE) {
+                document.getElementById('loginOverlay').style.display = 'none';
+                sessionStorage.setItem('dream_auth', 'true');
+                loadData();
+            } else { alert('비밀번호가 틀렸습니다.'); }
+        }
+
+        if (sessionStorage.getItem('dream_auth') === 'true') {
+            document.getElementById('loginOverlay').style.display = 'none';
+            loadData();
+        }
+
+        async function loadData() {
+            if (GOOGLE_SCRIPT_CMS_URL.includes('YOUR_')) return;
+            try {
+                const res = await fetch(`${GOOGLE_SCRIPT_CMS_URL}?action=getContent`);
+                const text = await res.text();
+                try {
+                    currentData = JSON.parse(text);
+                    populate();
+                } catch (jsonErr) {
+                    console.error('JSON Parse Error:', text);
+                    alert('구글 서버에서 올바른 데이터를 보내주지 않았습니다. 배포 설정(모든 사용자)을 다시 확인해 주세요.');
+                }
+            } catch (e) { 
+                console.error('Fetch Error:', e);
+                alert('서버 연결 실패! 인터넷 연결이나 구글 앱스 스크립트 주소가 올바른지 확인해 주세요.');
+            }
+        }
+
+        function populate() {
+            document.querySelectorAll('[data-cms-id]').forEach(el => { el.value = getNested(currentData, el.dataset.cmsId) || ''; });
+            document.querySelectorAll('[data-cms-global]').forEach(el => { el.value = currentData.global[el.dataset.cmsGlobal] || ''; });
+            renderList('services', currentData.index.services_list || []);
+            renderList('policy', currentData.index.policy_funds || []);
+            renderList('media', currentData.index.media || []);
+        }
+
+        function renderList(type, items) {
+            const container = document.getElementById(`${type}ListContainer`);
+            container.innerHTML = '';
+            items.forEach((item, i) => {
+                const div = document.createElement('div'); div.className = 'list-item';
+                if (type === 'services') {
+                    div.innerHTML = `<div style="display:grid; grid-template-columns:80px 1fr; gap:15px; margin-bottom:12px;"><input class="form-control" value="${item.id}" oninput="updateItem('services',${i},'id',this.value)"><input class="form-control" value="${item.title}" oninput="updateItem('services',${i},'title',this.value)"></div><textarea class="form-control" oninput="updateItem('services',${i},'desc',this.value)">${item.desc}</textarea>`;
+                } else if (type === 'policy') {
+                    div.innerHTML = `<div style="display:grid; grid-template-columns:100px 1fr 1fr; gap:12px; margin-bottom:10px;"><input class="form-control" placeholder="뱃지" value="${item.badge}" oninput="updateItem('policy',${i},'badge',this.value)"><input class="form-control" placeholder="제목" value="${item.title}" oninput="updateItem('policy',${i},'title',this.value)"><input class="form-control" placeholder="일정" value="${item.date}" oninput="updateItem('policy',${i},'date',this.value)"></div><input class="form-control" placeholder="금액/설명" value="${item.amount || item.desc}" oninput="updateItem('policy',${i},'desc',this.value)"><span class="btn-remove" onclick="removeItem('${type}',${i})"><i class="fas fa-trash-alt"></i></span>`;
+                } else {
+                    div.innerHTML = `<input class="form-control" placeholder="제목" value="${item.title}" oninput="updateItem('media',${i},'title',this.value)" style="margin-bottom:10px;"><input class="form-control" placeholder="유튜브 URL" value="${item.url}" oninput="updateItem('media',${i},'url',this.value)"><span class="btn-remove" onclick="removeItem('${type}',${i})"><i class="fas fa-trash-alt"></i></span>`;
+                }
+                container.appendChild(div);
+            });
+        }
+
+        function updateItem(type, idx, key, val) {
+            if (type==='services') currentData.index.services_list[idx][key] = val;
+            if (type==='policy') currentData.index.policy_funds[idx][key] = val;
+            if (type==='media') currentData.index.media[idx][key] = val;
+        }
+
+        function addItem(type) {
+            if (type==='policy') currentData.index.policy_funds.push({badge:'신규', title:'', desc:'', date:''});
+            if (type==='media') currentData.index.media.push({title:'', url:''});
+            renderList(type, type==='policy' ? currentData.index.policy_funds : currentData.index.media);
+        }
+
+        function removeItem(t, i) { if (confirm('삭제하시겠습니까?')){ if(t==='policy') currentData.index.policy_funds.splice(i,1); else currentData.index.media.splice(i,1); renderList(t, t==='policy'?currentData.index.policy_funds:currentData.index.media); } }
+
+        async function saveAllContent() {
+            // 입력 필드 데이터를 객체에 반영
+            document.querySelectorAll('[data-cms-id]').forEach(el => { setNested(currentData, el.dataset.cmsId, el.value); });
+            document.querySelectorAll('[data-cms-global]').forEach(el => { currentData.global[el.dataset.cmsGlobal] = el.value; });
+
+            const btn = document.querySelector('.btn-save-fixed');
+            const origHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 클라우드에 전송 중...';
+            btn.disabled = true;
+
+            try {
+                // 구글 앱스 스크립트 특성상 text/plain으로 보내는 것이 CORS 문제를 피하는 가장 확실한 방법입니다.
+                await fetch(GOOGLE_SCRIPT_CMS_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    cache: 'no-cache',
+                    headers: { 'Content-Type': 'text/plain' },
+                    body: JSON.stringify({ action: 'saveContent', data: currentData })
+                });
+
+                // 성공 알림
+                const toast = document.getElementById('statusIndicator');
+                toast.style.display = 'block';
+                setTimeout(() => { toast.style.display = 'none'; }, 4000);
+                
+                alert('업데이트가 완료되었습니다!\n이제 실제 홈페이지(index.html) 화면으로 가서 새로고침(F5)을 해주세요.');
+
+            } catch (e) {
+                console.error('Save error:', e);
+                alert('저장 중 네트워크 오류가 발생했습니다. 다시 시도해 주세요.');
+            } finally {
+                btn.innerHTML = origHTML;
+                btn.disabled = false;
+            }
+        }
+
+        function getNested(o, k) { return k.split('.').reduce((a, p) => (a ? a[p] : undefined), o); }
+        function setNested(o, k, v) { const ps = k.split('.'); const last = ps.pop(); const t = ps.reduce((a, p) => (a[p] = a[p] || {}), o); t[last] = v; }
+        function logout() { sessionStorage.removeItem('dream_auth'); location.reload(); }
+        document.querySelectorAll('.nav-link').forEach(link => { link.addEventListener('click', () => { document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active')); link.classList.add('active'); document.querySelectorAll('.editor-section').forEach(s=>s.classList.remove('active')); document.getElementById(link.dataset.target).classList.add('active'); document.getElementById('panelTitle').textContent = link.querySelector('span').textContent; }); });
+    </script>
+</body>
+</html>

@@ -12,6 +12,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <!-- CMS Core -->
+    <script src="cms-core.js"></script>
 </head>
 <body>
     <!-- 상단 로딩 바 -->
@@ -87,15 +89,15 @@
         </div>
         <div class="hero-particles" id="heroParticles"></div>
         <div class="hero-content">
-            <div class="hero-badge animate-up">
+            <div class="hero-badge animate-up" data-cms-id="index.hero.badge">
                 <i class="fas fa-award"></i>
                 2021 자랑스런 한국인 대상 수상 (경영컨설팅 부문)
             </div>
-            <h1 class="hero-title animate-up delay-1">
+            <h1 class="hero-title animate-up delay-1" data-cms-id="index.hero.title">
                 중소기업·소상공인의<br>
                 <span class="gradient-text">성장과 도약</span>을 함께합니다
             </h1>
-            <p class="hero-desc animate-up delay-2">
+            <p class="hero-desc animate-up delay-2" data-cms-id="index.hero.desc">
                 드림플러스는 창업부터 지속가능한 발전까지,<br class="desktop-br">
                 고객의 꿈에 우리의 꿈을 더하여 더 큰 꿈을 꿉니다.
             </p>
@@ -142,8 +144,8 @@
         <div class="container">
             <div class="section-header">
                 <span class="section-tag">ABOUT US</span>
-                <h2 class="section-title">드림플러스를 소개합니다</h2>
-                <p class="section-subtitle">고객의 꿈에 우리의 꿈을 더하여 더 큰 꿈을 꿉니다</p>
+                <h2 class="section-title" data-cms-id="index.about.title">드림플러스를 소개합니다</h2>
+                <p class="section-subtitle" data-cms-id="index.about.subtitle">고객의 꿈에 우리의 꿈을 더하여 더 큰 꿈을 꿉니다</p>
             </div>
             <div class="about-grid">
                 <div class="about-card reveal-left">
@@ -151,14 +153,14 @@
                         <i class="fas fa-bullseye"></i>
                     </div>
                     <h3>미션</h3>
-                    <p>중소기업과 소상공인들이 <strong>"튼튼한 홀로서기"</strong>를 할 수 있도록, 견고한 경영 및 마케팅 환경을 구축하여 스스로 성장할 수 있는 기반을 만듭니다.</p>
+                    <p data-cms-id="index.about.mission">중소기업과 소상공인들이 <strong>"튼튼한 홀로서기"</strong>를 할 수 있도록, 견고한 경영 및 마케팅 환경을 구축하여 스스로 성장할 수 있는 기반을 만듭니다.</p>
                 </div>
                 <div class="about-card reveal-up">
                     <div class="about-card-icon">
                         <i class="fas fa-handshake"></i>
                     </div>
                     <h3>비전</h3>
-                    <p>일시적이고 단발적인 문제 해결이 아닌, <strong>장기적이고 구조적인 개선</strong>을 통해 기업의 지속가능한 성장과 도약을 지원합니다.</p>
+                    <p data-cms-id="index.about.vision">일시적이고 단발적인 문제 해결이 아닌, <strong>장기적이고 구조적인 개선</strong>을 통해 기업의 지속가능한 성장과 도약을 지원합니다.</p>
                 </div>
                 <div class="about-card reveal-right">
                     <div class="about-card-icon">
@@ -209,8 +211,8 @@
                 </div>
                 <div class="ceo-info reveal-right">
                     <span class="section-tag">CEO INTRODUCTION</span>
-                    <h2 class="section-title text-left">대표 김내영</h2>
-                    <p class="ceo-quote">
+                    <h2 class="section-title text-left" data-cms-id="index.about.ceo_name">대표 김내영</h2>
+                    <p class="ceo-quote" data-cms-id="index.about.quote">
                         "누군가를 도울 수 있는 일을 하는 것이 행복합니다.<br>
                         선한 마음을 가지고 일한다면 누군가에게 도움이 되지 않는 직업이 없습니다."
                     </p>
@@ -259,73 +261,16 @@
                 <h2 class="section-title">전문 컨설팅 서비스</h2>
                 <p class="section-subtitle">창업부터 성장, 도약까지 기업의 모든 단계를 함께합니다</p>
             </div>
-            <div class="services-grid">
+            <div class="services-grid" data-cms-list-id="index.services_list">
                 <div class="service-card reveal-up" id="service-1">
                     <div class="service-card-header">
                         <div class="service-icon">
                             <i class="fas fa-rocket"></i>
                         </div>
-                        <span class="service-number">01</span>
+                        <span class="service-number" data-cms-item-key="id">01</span>
                     </div>
-                    <h3>창업 및 경영컨설팅</h3>
-                    <p>사업계획서 작성, 법인설립, 사업자등록부터 경영 전략 수립, 마케팅, 재무관리까지 창업의 A부터 Z까지 종합 컨설팅을 제공합니다.</p>
-                    <ul class="service-details">
-                        <li>사업계획서 작성 지원</li>
-                        <li>법인 설립 및 운영 자문</li>
-                        <li>경영 전략 수립</li>
-                        <li>마케팅 전략 컨설팅</li>
-                    </ul>
-                    <a href="#contact" class="service-link">상담 신청 <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="service-card reveal-up" id="service-2">
-                    <div class="service-card-header">
-                        <div class="service-icon">
-                            <i class="fas fa-landmark"></i>
-                        </div>
-                        <span class="service-number">02</span>
-                    </div>
-                    <h3>정부지원사업 자문 컨설팅</h3>
-                    <p>정책자금, 바우처, R&D 등 다양한 정부지원사업에 대한 전문 자문과 신청 대행 서비스를 제공합니다.</p>
-                    <ul class="service-details">
-                        <li>정책자금 매칭 및 신청</li>
-                        <li>바우처 사업 지원</li>
-                        <li>R&D 과제 기획 및 관리</li>
-                        <li>정부 지원사업 인지 컨설팅</li>
-                    </ul>
-                    <a href="#contact" class="service-link">상담 신청 <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="service-card reveal-up" id="service-3">
-                    <div class="service-card-header">
-                        <div class="service-icon">
-                            <i class="fas fa-shield-alt"></i>
-                        </div>
-                        <span class="service-number">03</span>
-                    </div>
-                    <h3>인증 컨설팅</h3>
-                    <p>기업 가치를 향상시키는 다양한 인증 취득을 위한 전문 컨설팅과 절차 대행 서비스를 제공합니다.</p>
-                    <ul class="service-details">
-                        <li>기업부설연구소 설립</li>
-                        <li>벤처기업 인증</li>
-                        <li>ISO 인증 취득</li>
-                        <li>이노비즈 / 메인비즈 인증</li>
-                    </ul>
-                    <a href="#contact" class="service-link">상담 신청 <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="service-card reveal-up" id="service-4">
-                    <div class="service-card-header">
-                        <div class="service-icon">
-                            <i class="fas fa-coins"></i>
-                        </div>
-                        <span class="service-number">04</span>
-                    </div>
-                    <h3>절세 컨설팅</h3>
-                    <p>법인세 및 개인소득세에 대한 전문적인 절세 전략을 수립하여 기업의 재무 건전성을 높입니다.</p>
-                    <ul class="service-details">
-                        <li>법인세 절세 전략</li>
-                        <li>개인소득세 절세 방안</li>
-                        <li>TCB(기술신용평가) 등급 관리</li>
-                        <li>세무 리스크 관리</li>
-                    </ul>
+                    <h3 data-cms-item-key="title">창업 및 경영컨설팅</h3>
+                    <p data-cms-item-key="desc">사업계획서 작성, 법인설립, 사업자등록부터 경영 전략 수립, 마케팅, 재무관리까지 창업의 A부터 Z까지 종합 컨설팅을 제공합니다.</p>
                     <a href="#contact" class="service-link">상담 신청 <i class="fas fa-arrow-right"></i></a>
                 </div>
             </div>
@@ -340,70 +285,15 @@
                 <h2 class="section-title">이번달 주목할 정책자금</h2>
                 <p class="section-subtitle">2026년 <span id="currentMonth">3</span>월 주요 정책자금 일정을 확인하세요</p>
             </div>
-            <div class="policy-grid">
+            <div class="policy-grid" data-cms-list-id="index.policy_funds">
                 <div class="policy-card urgent reveal-up" id="policy-1">
-                    <div class="policy-badge urgent">마감임박</div>
+                    <div class="policy-badge urgent" data-cms-item-key="badge">마감임박</div>
                     <div class="policy-icon"><i class="fas fa-hand-holding-usd"></i></div>
-                    <h3>중소기업 정책자금</h3>
-                    <p>중소벤처기업부 정책자금 (운전·시설) 직접대출 및 대리대출</p>
+                    <h3 data-cms-item-key="title">중소기업 정책자금</h3>
+                    <p data-cms-item-key="desc">중소벤처기업부 정책자금 (운전·시설) 직접대출 및 대리대출</p>
                     <div class="policy-meta">
-                        <span><i class="fas fa-calendar-alt"></i> 수시접수</span>
-                        <span><i class="fas fa-won-sign"></i> 최대 60억원</span>
-                    </div>
-                    <a href="#contact" class="policy-link">자세히 보기 →</a>
-                </div>
-                <div class="policy-card reveal-up" id="policy-2">
-                    <div class="policy-badge new">신규</div>
-                    <div class="policy-icon"><i class="fas fa-microscope"></i></div>
-                    <h3>R&D 바우처 사업</h3>
-                    <p>중소기업 기술혁신 R&D 및 비R&D 바우처 지원사업</p>
-                    <div class="policy-meta">
-                        <span><i class="fas fa-calendar-alt"></i> 4월 접수예정</span>
-                        <span><i class="fas fa-won-sign"></i> 최대 3억원</span>
-                    </div>
-                    <a href="#contact" class="policy-link">자세히 보기 →</a>
-                </div>
-                <div class="policy-card reveal-up" id="policy-3">
-                    <div class="policy-badge">진행중</div>
-                    <div class="policy-icon"><i class="fas fa-store"></i></div>
-                    <h3>소상공인 정책자금</h3>
-                    <p>소상공인시장진흥공단 일반경영안정자금, 소공인특화자금</p>
-                    <div class="policy-meta">
-                        <span><i class="fas fa-calendar-alt"></i> 연중 수시</span>
-                        <span><i class="fas fa-won-sign"></i> 최대 7천만원</span>
-                    </div>
-                    <a href="#contact" class="policy-link">자세히 보기 →</a>
-                </div>
-                <div class="policy-card reveal-up" id="policy-4">
-                    <div class="policy-badge">진행중</div>
-                    <div class="policy-icon"><i class="fas fa-building"></i></div>
-                    <h3>창업지원사업</h3>
-                    <p>예비창업패키지, 초기창업패키지, 창업도약패키지 등</p>
-                    <div class="policy-meta">
-                        <span><i class="fas fa-calendar-alt"></i> 상반기 접수</span>
-                        <span><i class="fas fa-won-sign"></i> 최대 1억원</span>
-                    </div>
-                    <a href="#contact" class="policy-link">자세히 보기 →</a>
-                </div>
-                <div class="policy-card reveal-up" id="policy-5">
-                    <div class="policy-badge new">신규</div>
-                    <div class="policy-icon"><i class="fas fa-certificate"></i></div>
-                    <h3>벤처·이노비즈 인증</h3>
-                    <p>벤처기업 확인제도 개편에 따른 신규 인증 기회</p>
-                    <div class="policy-meta">
-                        <span><i class="fas fa-calendar-alt"></i> 수시접수</span>
-                        <span><i class="fas fa-won-sign"></i> 세제혜택</span>
-                    </div>
-                    <a href="#contact" class="policy-link">자세히 보기 →</a>
-                </div>
-                <div class="policy-card reveal-up" id="policy-6">
-                    <div class="policy-badge">진행중</div>
-                    <div class="policy-icon"><i class="fas fa-globe"></i></div>
-                    <h3>수출바우처 사업</h3>
-                    <p>중소기업 수출역량 강화를 위한 수출바우처 지원</p>
-                    <div class="policy-meta">
-                        <span><i class="fas fa-calendar-alt"></i> 상·하반기</span>
-                        <span><i class="fas fa-won-sign"></i> 최대 1억원</span>
+                        <span><i class="fas fa-calendar-alt"></i> <span data-cms-item-key="date">수시접수</span></span>
+                        <span><i class="fas fa-won-sign"></i> <span data-cms-item-key="amount">최대 60억원</span></span>
                     </div>
                     <a href="#contact" class="policy-link">자세히 보기 →</a>
                 </div>
@@ -426,32 +316,14 @@
                 <h2 class="section-title">미디어 & 칼럼</h2>
                 <p class="section-subtitle">드림플러스의 활동과 전문 칼럼을 만나보세요</p>
             </div>
-            <div class="media-grid">
+            <div class="media-grid" data-cms-list-id="index.media">
                 <div class="media-video-card reveal-up">
                     <div class="video-wrapper">
-                        <iframe src="https://www.youtube.com/embed/tgh_wH7crUY" title="드림플러스 영상 1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                        <iframe data-cms-item-key="url" src="https://www.youtube.com/embed/tgh_wH7crUY" title="영상" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
                     </div>
                     <div class="video-info">
-                        <h4>드림플러스 소개 영상</h4>
-                        <p>중소기업·소상공인을 위한 경영컨설팅</p>
-                    </div>
-                </div>
-                <div class="media-video-card reveal-up">
-                    <div class="video-wrapper">
-                        <iframe src="https://www.youtube.com/embed/F7Fsqus3Va4" title="드림플러스 영상 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-                    </div>
-                    <div class="video-info">
-                        <h4>정책자금 컨설팅 안내</h4>
-                        <p>정부지원사업 활용 가이드</p>
-                    </div>
-                </div>
-                <div class="media-video-card reveal-up">
-                    <div class="video-wrapper">
-                        <iframe src="https://www.youtube.com/embed/mZJY7DsoyaQ" title="드림플러스 영상 3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-                    </div>
-                    <div class="video-info">
-                        <h4>경영지도컨설팅 사례</h4>
-                        <p>성공적인 컨설팅 사례 소개</p>
+                        <h4 data-cms-item-key="title">드림플러스 소개 영상</h4>
+                        <p data-cms-item-key="desc">중소기업·소상공인을 위한 경영컨설팅</p>
                     </div>
                 </div>
             </div>
@@ -518,7 +390,7 @@
                             </div>
                             <div>
                                 <span class="contact-item-label">전화 상담</span>
-                                <span class="contact-item-value">010-0000-0000</span>
+                                <span class="contact-item-value" data-cms-id="contact_phone">010-0000-0000</span>
                             </div>
                         </div>
                         <div class="contact-item">
@@ -527,7 +399,7 @@
                             </div>
                             <div>
                                 <span class="contact-item-label">이메일</span>
-                                <span class="contact-item-value">dreamplus@consulting.kr</span>
+                                <span class="contact-item-value" data-cms-id="contact_email">dreamplus@consulting.kr</span>
                             </div>
                         </div>
                         <div class="contact-item">
@@ -536,7 +408,7 @@
                             </div>
                             <div>
                                 <span class="contact-item-label">오피스</span>
-                                <span class="contact-item-value">경기도 수원시</span>
+                                <span class="contact-item-value" data-cms-id="contact_address">경기도 수원시</span>
                             </div>
                         </div>
                         <div class="contact-item">
@@ -545,7 +417,7 @@
                             </div>
                             <div>
                                 <span class="contact-item-label">상담 시간</span>
-                                <span class="contact-item-value">평일 09:00 ~ 18:00</span>
+                                <span class="contact-item-value" data-cms-id="contact_hours">평일 09:00 ~ 18:00</span>
                             </div>
                         </div>
                     </div>
@@ -654,9 +526,9 @@
                 </div>
                 <div class="footer-contact">
                     <h4>연락처</h4>
-                    <p><i class="fas fa-phone-alt"></i> 010-0000-0000</p>
-                    <p><i class="fas fa-envelope"></i> dreamplus@consulting.kr</p>
-                    <p><i class="fas fa-map-marker-alt"></i> 경기도 수원시</p>
+                    <p><i class="fas fa-phone-alt"></i> <span data-cms-id="contact_phone">010-0000-0000</span></p>
+                    <p><i class="fas fa-envelope"></i> <span data-cms-id="contact_email">dreamplus@consulting.kr</span></p>
+                    <p><i class="fas fa-map-marker-alt"></i> <span data-cms-id="contact_address">경기도 수원시</span></p>
                 </div>
             </div>
             <div class="footer-bottom">
